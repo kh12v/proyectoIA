@@ -1,0 +1,109 @@
+{
+  "tiempo_total_s": 47.4,
+  "fase_1_ml": {
+    "n_features": 38,
+    "n_train": 9408,
+    "n_test": 10200,
+    "et0_ml": {
+      "mae": 0.03384722918194216,
+      "rmse": 0.061381650759143716,
+      "r2": 0.8836309126210333
+    },
+    "et0_persistencia": {
+      "mae": 0.04024046126451311,
+      "rmse": 0.07986722950708545,
+      "r2": 0.8029857046285633
+    },
+    "wdel_ml": {
+      "mae": 2.5714300230940657,
+      "rmse": 3.5606307090674303,
+      "r2": 0.6962401745970028
+    },
+    "wdel_persistencia": {
+      "mae": 3.165006941834685,
+      "rmse": 4.696738598455223,
+      "r2": 0.4714704815033106
+    }
+  },
+  "fase_2_temporada_oct2025_mar2026": {
+    "Baseline_Tradicional": {
+      "agua_bombeada_mm": 1092.0,
+      "volumen_m3_ha": 10920.0,
+      "ahorro_pct": 0.0,
+      "perdida_wdel_mm": 175.8,
+      "perdida_wdel_pct": 16.1,
+      "percolacion_extra_mm": 481.3,
+      "horas_estres": 0,
+      "suelo_min_mm": 163.0,
+      "suelo_final_mm": 179.9,
+      "horas_bomba": 364,
+      "micro_riegos": 0
+    },
+    "Sistema_IA": {
+      "agua_bombeada_mm": 488.9,
+      "volumen_m3_ha": 4889.0,
+      "ahorro_pct": 55.2,
+      "perdida_wdel_mm": 33.6,
+      "perdida_wdel_pct": 6.9,
+      "percolacion_extra_mm": 40.2,
+      "horas_estres": 0,
+      "suelo_min_mm": 135.4,
+      "suelo_final_mm": 160.1,
+      "horas_bomba": 150,
+      "micro_riegos": 0
+    }
+  },
+  "fase_2_test_completo_oct2025_nov2026": {
+    "Baseline_Tradicional": {
+      "agua_bombeada_mm": 1458.0,
+      "volumen_m3_ha": 14580.0,
+      "ahorro_pct": 0.0,
+      "perdida_wdel_mm": 223.2,
+      "perdida_wdel_pct": 15.3,
+      "percolacion_extra_mm": 719.4,
+      "horas_estres": 270,
+      "suelo_min_mm": 132.5,
+      "suelo_final_mm": 179.3,
+      "horas_bomba": 486,
+      "micro_riegos": 0
+    },
+    "Sistema_IA": {
+      "agua_bombeada_mm": 569.7,
+      "volumen_m3_ha": 5697.0,
+      "ahorro_pct": 60.9,
+      "perdida_wdel_mm": 37.0,
+      "perdida_wdel_pct": 6.5,
+      "percolacion_extra_mm": 58.2,
+      "horas_estres": 0,
+      "suelo_min_mm": 135.4,
+      "suelo_final_mm": 138.3,
+      "horas_bomba": 190,
+      "micro_riegos": 0
+    }
+  },
+  "recomendacion_proximas_24h": {
+    "fecha_base": "30-11-2026 23:00",
+    "humedad_actual_mm": 138.3,
+    "demanda_etc_24h_mm": 4.76,
+    "suelo_proyectado_sin_riego_mm": 133.5,
+    "debe_regar": true,
+    "total_regar_mm": 6.08,
+    "total_regar_m3_ha": 60.8,
+    "wdel_estimado_pct": 9.6,
+    "wdel_referencia_13h_pct": 18.7,
+    "eventos": [
+      {
+        "fecha_hora": "01-12-2026 00:00",
+        "lamina_mm": 5.0,
+        "volumen_m3_ha": 50.0,
+        "wdel_estimado_pct": 10.2
+      },
+      {
+        "fecha_hora": "01-12-2026 05:00",
+        "lamina_mm": 1.08,
+        "volumen_m3_ha": 10.8,
+        "wdel_estimado_pct": 6.9
+      }
+    ]
+  }
+}
