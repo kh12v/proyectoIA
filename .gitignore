@@ -1,0 +1,11 @@
+# Datasets (crudos, consolidados, simulados y respaldos)
+datasets/
+oldDatasets/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.ipynb_checkpoints/
