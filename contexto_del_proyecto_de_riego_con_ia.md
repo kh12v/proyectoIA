@@ -100,13 +100,11 @@ Se optó por **no usar AquaCrop** (porque opera a escala diaria) e implementar u
   2. Determine si el cultivo requiere riego para no caer por debajo de $S_{\text{umbral}} = 135\text{ mm}$ y sin superar $S_{\max} = 180\text{ mm}$.
   3. Seleccione las horas de las próximas 24h con **menor pérdida predicha ($\widehat{WDEL}$)** para aplicar la lámina óptima de agua.
 
-### Paso 4: Simulación en Lazo Cerrado y Comparativa Final (Periodo `test`)
-* Evaluar el sistema completo (Predicción ML + Optimizador) sobre todo el periodo `test` (`2025-10-01` al `2026-11-30`), pasando las decisiones de riego generadas por la IA al simulador físico real (`simular_balance_suelo`) con el clima **real** observado.
-* Comparar contra el **Baseline Tradicional (13:00 y 18:00 hrs)** en una tabla y gráficos:
-  * Agua total bombeada ($\text{mm}$ y $\%$ de ahorro).
-  * Agua perdida por evaporación/viento ($WDEL$ en $\text{mm}$ y $\%$).
-  * Percolación extra causada por riego ($\text{mm}$).
-  * Horas totales de estrés hídrico (deben mantenerse en 0 o por debajo del baseline).
+### Paso 4: Simulación en Lazo Cerrado y Comparativa Final (Periodo `test`) — **COMPLETADO**
+* **Diseño y resultados verificados:** Documentados en `plan_paso4_evaluacion.md` y ejecutados en `evaluate.py` sobre los 6 escenarios (`Sin_Riego`, `Baseline_Tradicional`, `IA_ML_MILP_24h`, `IA_ML_MILP_6h`, `Persistencia24h_MILP_24h`, `Oraculo_MILP_24h`) desde $S_0 = 173.18\text{ mm}$:
+  * **Temporada de riego (`Oct 2025 – Mar 2026`):** `IA_ML_MILP_24h` bombea `483.0 mm` vs. `1092.0 mm` del Baseline (**`+55.8%` de ahorro**), reduce $WDEL$ de `175.8 mm (16.1%)` a `28.5 mm (5.9%)`, reduce percolación extra de `481.3 mm` a `39.5 mm`, con **`0 h` de estrés**.
+  * **Periodo completo de `test` (`Oct 2025 – Nov 2026`):** `IA_ML_MILP_24h` bombea `563.8 mm` vs. `1458.0 mm` del Baseline (**`+61.3%` de ahorro**), reduce $WDEL$ de `223.2 mm (15.3%)` a `30.7 mm (5.4%)`, reduce percolación extra de `719.4 mm` a `58.1 mm` y elimina el 100% del estrés hídrico (`0 h` vs. `270 h` del Baseline), quedando a solo `5.5 mm` del Oráculo teórico (`558.3 mm`).
+  * **Artefactos generados:** `reports/tabla_comparativa_paso4.csv`, `reports/metricas_paso4_evaluacion.json`, 5 gráficos `reports/paso4_*.png` y `datasets/simulacion_final_test_ia.csv`.
 
 ---
 

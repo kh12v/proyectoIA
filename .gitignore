@@ -2,6 +2,9 @@
 datasets/
 oldDatasets/
 
+# Binarios de modelos entrenados (se conserva models/metadata_modelos.json)
+models/*.joblib
+
 # Python
 __pycache__/
 *.py[cod]
