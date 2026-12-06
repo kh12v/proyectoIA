@@ -94,6 +94,7 @@ Se optó por **no usar AquaCrop** (porque opera a escala diaria) e implementar u
 * **Regla estricta:** Entrenar **únicamente** en `split == 'train'` y evaluar métricas de regresión ($MAE$, $RMSE$, $R^2$) en `split == 'test'`. Cero *data leakage*.
 
 ### Paso 3: Motor de Optimización de Horarios de Riego
+* **Diseño técnico detallado:** Documentado en `plan_paso3_optimizador.md` (formulación **MILP** con `scipy.optimize.milp` / HiGHS en `optimizer.py`, $u_{\min} = 1.0\text{ mm}$, $u_{\max} = 5.0\text{ mm/h}$, $S_{\text{seg}} = 139.0\text{ mm}$ calibrado exclusivamente en `train`, $S_{\text{techo}} = 165.0\text{ mm}$, operación bajo demanda todo el año y `paso_replanificacion_h` configurable en `24h` por defecto o `6h` MPC).
 * Diseñar un algoritmo de planificación (ej. programación lineal, búsqueda heurística o regla de optimización diaria con horizonte móvil de 24h) que, al inicio de cada día (o cada bloque horario) en temporada de riego:
   1. Consulte la humedad actual del suelo $S(t)$ y las predicciones de las próximas 24 horas ($\widehat{ET}_0$ y $\widehat{WDEL}$).
   2. Determine si el cultivo requiere riego para no caer por debajo de $S_{\text{umbral}} = 135\text{ mm}$ y sin superar $S_{\max} = 180\text{ mm}$.
