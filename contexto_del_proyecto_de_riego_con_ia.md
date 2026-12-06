@@ -82,6 +82,7 @@ Se optó por **no usar AquaCrop** (porque opera a escala diaria) e implementar u
 * Ejecutar el simulador sobre `datos_consolidados_chumulco_sep2024_nov2026.csv` y verificar que las 5 pruebas de sanidad pasen sin anomalías (0 saltos mayores a 1 hora; si existieran huecos pequeños en 2026, imputarlos sin romper la continuidad temporal).
 
 ### Paso 2: Ingeniería de Características y Modelo de Regresión Multi-Horizonte (24h)
+* **Diseño técnico detallado:** Documentado en `plan_paso2_ml.md` (evaluación comparativa sin *data leakage* en validación temporal interna `TimeSeriesSplit(n_splits=5, gap=48)` dentro de `train` de **Persistencia 24h**, **XGBoost** y **HistGradientBoosting** bajo dos estrategias multi-horizonte —*Directo 24 modelos* vs. *Unificado 1 modelo*—, sin LSTM, con selección automática previa a tocar `test`).
 * **Objetivo:** En el instante $t$, predecir la curva horaria de las próximas 24 horas ($t+1, \dots, t+24$) para:
   * `et0_mm_h` (demanda atmosférica)
   * `wdel_pct` (pérdida esperada al regar en cada hora)
